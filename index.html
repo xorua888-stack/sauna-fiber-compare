@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>카리티 스팀용 광섬유 vs 시중 천장용 PMMA 광섬유 비교</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --subtle: #f1f5f9;
+      --navy: #1b2a38;
+      --slate: #5c707c;
+      --mint: #e3f4f7;
+      --mint-border: #b8dfe6;
+      --teal: #0f627a;
+      --border: #dde5ec;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 26px 20px 24px;
+    }
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .pill-top {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(214, 238, 242, 0.16);
+      color: #d6eef2;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+    .fx-note {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 780px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+    .card.highlight {
+      border-color: var(--teal);
+      box-shadow: 0 4px 16px rgba(15, 98, 122, 0.10);
+    }
+    .card-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--slate);
+      letter-spacing: 0.02em;
+    }
+    .card-title {
+      margin: 2px 0 0;
+      font-size: 16.5px;
+      font-weight: 700;
+    }
+    .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      background: var(--subtle);
+      color: var(--slate);
+    }
+    .badge.primary {
+      background: var(--teal);
+      color: #fff;
+    }
+    .visual-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 10px;
+      padding: 12px;
+      background: var(--subtle);
+      border-bottom: 1px solid var(--border);
+      align-items: stretch;
+    }
+    .main-photo {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      aspect-ratio: 4 / 3;
+    }
+    .main-photo img, .main-photo svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-tag {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .sub-photos {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .mini-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px;
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .mini-box img, .mini-box svg {
+      max-width: 100%;
+      height: 54px;
+      object-fit: contain;
+      display: block;
+    }
+    .mini-label {
+      font-size: 11px;
+      color: var(--slate);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .specs {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+      flex: 1;
+    }
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .spec-label {
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .spec-val {
+      font-weight: 600;
+      text-align: right;
+    }
+    .price-strong {
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 14.5px;
+    }
+    .price-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .fit-note {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--subtle);
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+    .fit-note strong { color: var(--text); }
+
+    /* Simulator */
+    .sim-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .sim-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .sim-top h3 { margin: 0; font-size: 16px; }
+    .sim-top p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--subtle);
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+    .slider-wrap input[type="range"] {
+      width: 150px;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+    .area-val {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--navy);
+      min-width: 82px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 680px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+    .sim-box {
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+    .sim-box.best {
+      background: var(--mint);
+      border-color: var(--teal);
+    }
+    .sim-k { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .sim-box.best .sim-k { color: var(--teal); }
+    .sim-v { font-size: 20px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .sim-box.best .sim-v { color: var(--teal); }
+    .sim-s { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* Table */
+    .table-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .table-head {
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+    .table-scroll { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 560px;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid #eef2f6;
+    }
+    thead th {
+      background: var(--subtle);
+      color: var(--slate);
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    td.col-k { color: var(--muted); font-weight: 600; width: 120px; white-space: nowrap; }
+    .em { font-weight: 700; color: var(--navy); }
+    .em-teal { font-weight: 800; color: var(--teal); }
+
+    /* Conclusion */
+    .summary {
+      background: var(--navy);
+      color: #f1f5f9;
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .summary strong { color: #7dd3fc; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <span class="pill-top">상온 일반 방 · 습식 공간용 플라스틱(PMMA) 광섬유 비교</span>
+        <h1>카리티 스팀용 광섬유 vs 시중 천장용 PMMA 광섬유 키트</h1>
+        <p class="subtitle">둘 다 80℃ 이하용 플라스틱(PMMA) 광섬유 — 용도 · 가격 · 구성 · 시공 편의성 한눈에 비교</p>
+      </div>
+      <div class="fx-note">원화 환산: 100엔 = 822원 (2026.12.31 기준)</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid-2">
+      <!-- Option A -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-kicker">OPTION A · 핀란드 정품 (카탈로그 18·21쪽)</div>
+            <h2 class="card-title">카리티(Cariitti) 스팀용 플라스틱 광섬유</h2>
+          </div>
+          <span class="badge">고습 방수 특화</span>
+        </div>
+
+        <div class="visual-grid">
+          <div class="main-photo">
+            <img src="./cariitti_steam_install.jpg" alt="카리티 스팀 별빛 시공 사진" />
+            <span class="photo-tag">시공 사례 (18쪽)</span>
+          </div>
+          <div class="sub-photos">
+            <div class="mini-box">
+              <img src="./cariitti_cr1000070.jpg" alt="CR1000070 75가닥 광섬유" />
+              <div class="mini-label">CR1000070 (75가닥)</div>
+            </div>
+            <div class="mini-box">
+              <img src="./cariitti_cr1000050.jpg" alt="CR1000050 스팀 LED 광원" />
+              <div class="mini-label">CR1000050 (광원)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="specs">
+          <div class="spec-row">
+            <span class="spec-label">가닥 수 / 색온도</span>
+            <span class="spec-val">75가닥/세트 · 3000K 단색(전구색)</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">내열 / 방수</span>
+            <span class="spec-val">80℃ 이하 · 고습 스팀 방수 대응</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">전원 / 제어</span>
+            <span class="spec-val">정전류 150mA 드라이버 별도 조합</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">단품 / 풀세트 가격</span>
+            <span class="spec-val">
+              <span class="price-strong">단품 489,100원 (¥59,500)</span>
+              <span class="price-sub">광원·모듈·전원 합계 약 734,000원</span>
+            </span>
+          </div>
+          <p class="fit-note">
+            <strong>적합 공간:</strong> 욕실·스파·스팀 사우나 등 <strong>습기가 매우 많은 공간</strong>, 유럽 정품 스펙이 필요한 고급 현장
+          </p>
+        </div>
+      </article>
+
+      <!-- Option B -->
+      <article class="card highlight">
+        <div class="card-head">
+          <div>
+            <div class="card-kicker">OPTION B · 일반 인테리어 가성비</div>
+            <h2 class="card-title">시중 천장용 PMMA 은하수 LED 키트</h2>
+          </div>
+          <span class="badge primary">일반 방 강력 추천</span>
+        </div>
+
+        <div class="visual-grid">
+          <div class="main-photo">
+            <svg viewBox="0 0 320 240" role="img" aria-label="일반 방 천장 은하수 별빛 연출 예시">
+              <defs>
+                <linearGradient id="ceilBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0b132b"/>
+                  <stop offset="55%" stop-color="#1c2541"/>
+                  <stop offset="100%" stop-color="#2b2d42"/>
+                </linearGradient>
+                <radialGradient id="g1" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+                  <stop offset="35%" stop-color="#a5f3fc" stop-opacity="0.72"/>
+                  <stop offset="100%" stop-color="#a5f3fc" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="g2" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff7d6" stop-opacity="1"/>
+                  <stop offset="40%" stop-color="#fde68a" stop-opacity="0.68"/>
+                  <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="320" height="240" fill="url(#ceilBg)"/>
+              <polygon points="0,178 320,178 320,240 0,240" fill="#141824"/>
+              <line x1="0" y1="178" x2="320" y2="178" stroke="#fde68a" stroke-opacity="0.45" stroke-width="2.5"/>
+              <g>
+                <circle cx="42" cy="36" r="6" fill="url(#g1)"/><circle cx="42" cy="36" r="1.5" fill="#fff"/>
+                <circle cx="88" cy="58" r="8" fill="url(#g2)"/><circle cx="88" cy="58" r="2" fill="#fff"/>
+                <circle cx="135" cy="28" r="5" fill="url(#g1)"/><circle cx="135" cy="28" r="1.3" fill="#fff"/>
+                <circle cx="176" cy="72" r="9" fill="url(#g1)"/><circle cx="176" cy="72" r="2.2" fill="#fff"/>
+                <circle cx="222" cy="40" r="7" fill="url(#g2)"/><circle cx="222" cy="40" r="1.8" fill="#fff"/>
+                <circle cx="274" cy="55" r="8" fill="url(#g1)"/><circle cx="274" cy="55" r="2" fill="#fff"/>
+                <circle cx="60" cy="112" r="7" fill="url(#g2)"/><circle cx="60" cy="112" r="1.7" fill="#fff"/>
+                <circle cx="118" cy="96" r="5" fill="url(#g1)"/><circle cx="118" cy="96" r="1.2" fill="#fff"/>
+                <circle cx="155" cy="128" r="8" fill="url(#g2)"/><circle cx="155" cy="128" r="2" fill="#fff"/>
+                <circle cx="205" cy="108" r="6" fill="url(#g1)"/><circle cx="205" cy="108" r="1.5" fill="#fff"/>
+                <circle cx="252" cy="124" r="9" fill="url(#g2)"/><circle cx="252" cy="124" r="2.2" fill="#fff"/>
+                <circle cx="295" cy="98" r="5" fill="url(#g1)"/><circle cx="295" cy="98" r="1.3" fill="#fff"/>
+                <circle cx="30" cy="78" r="4.5" fill="url(#g2)"/><circle cx="30" cy="78" r="1.1" fill="#fff"/>
+                <circle cx="95" cy="145" r="5" fill="url(#g1)"/><circle cx="95" cy="145" r="1.2" fill="#fff"/>
+                <circle cx="230" cy="150" r="5" fill="url(#g1)"/><circle cx="230" cy="150" r="1.2" fill="#fff"/>
+                <circle cx="195" cy="30" r="4.5" fill="url(#g2)"/><circle cx="195" cy="30" r="1.1" fill="#fff"/>
+                <circle cx="288" cy="148" r="6" fill="url(#g2)"/><circle cx="288" cy="148" r="1.5" fill="#fff"/>
+                <circle cx="70" cy="24" r="1.1" fill="#fff" opacity="0.85"/>
+                <circle cx="110" cy="48" r="1.2" fill="#bae6fd" opacity="0.85"/>
+                <circle cx="152" cy="54" r="1.1" fill="#fff" opacity="0.8"/>
+                <circle cx="242" cy="74" r="1.3" fill="#fef08a" opacity="0.85"/>
+                <circle cx="132" cy="144" r="1.1" fill="#fff" opacity="0.8"/>
+                <circle cx="48" cy="148" r="1.2" fill="#bae6fd" opacity="0.85"/>
+                <circle cx="178" cy="154" r="1.1" fill="#fff" opacity="0.85"/>
+              </g>
+              <text x="160" y="213" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-family="sans-serif">일반 방 천장 은하수(RGBW · 트윙클) 연출 예시</text>
+            </svg>
+            <span class="photo-tag">200~300가닥 고밀도</span>
+          </div>
+          <div class="sub-photos">
+            <div class="mini-box">
+              <svg viewBox="0 0 140 58">
+                <rect x="6" y="15" width="54" height="28" rx="4" fill="#1e293b"/>
+                <rect x="60" y="21" width="12" height="16" rx="2" fill="#94a3b8"/>
+                <text x="33" y="33" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">16W RGBW</text>
+                <path d="M72 29 Q98 9 134 9" stroke="#38bdf8" stroke-width="1.4" fill="none"/>
+                <path d="M72 29 Q100 19 134 21" stroke="#818cf8" stroke-width="1.4" fill="none"/>
+                <path d="M72 29 L134 30" stroke="#f59e0b" stroke-width="1.4" fill="none"/>
+                <path d="M72 29 Q100 39 134 40" stroke="#38bdf8" stroke-width="1.4" fill="none"/>
+                <path d="M72 29 Q98 49 134 49" stroke="#a78bfa" stroke-width="1.4" fill="none"/>
+              </svg>
+              <div class="mini-label">16W 광원 + PMMA 다발</div>
+            </div>
+            <div class="mini-box">
+              <svg viewBox="0 0 140 48">
+                <rect x="10" y="12" width="46" height="24" rx="4" fill="#334155"/>
+                <text x="33" y="27" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold">220V</text>
+                <rect x="72" y="7" width="54" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8"/>
+                <circle cx="87" cy="18" r="4" fill="#ef4444"/>
+                <circle cx="99" cy="18" r="4" fill="#22c55e"/>
+                <circle cx="111" cy="18" r="4" fill="#3b82f6"/>
+                <rect x="82" y="27" width="34" height="8" rx="2" fill="#475569"/>
+                <text x="99" y="33.5" text-anchor="middle" fill="#fff" font-size="6.8">RF / APP</text>
+              </svg>
+              <div class="mini-label">220V 어댑터 + 리모컨/앱</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="specs">
+          <div class="spec-row">
+            <span class="spec-label">가닥 수 / 색상</span>
+            <span class="spec-val">200~300가닥 (0.75mm×3m) · RGBW+반짝임</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">내열 / 방수</span>
+            <span class="spec-val">약 70℃ 이하 · 상온 실내 천장용</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">전원 / 제어</span>
+            <span class="spec-val">220V 직결 어댑터 · RF 리모컨 &amp; 앱</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">풀세트 가격</span>
+            <span class="spec-val">
+              <span class="price-strong">200가닥: 약 5만 ~ 8만 원</span>
+              <span class="price-sub">300가닥(트윙클 포함): 약 9만 ~ 15만 원</span>
+            </span>
+          </div>
+          <p class="fit-note">
+            <strong>적합 공간:</strong> 일반 방·침실·영화관·라운지·카페 등 <strong>상온 천장</strong>. 가닥 수 3~4배 많고 가격은 1/5~1/10 수준
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Simulator -->
+    <section class="sim-card">
+      <div class="sim-top">
+        <div>
+          <h3>천장 면적별 예상 자재비 시뮬레이터</h3>
+          <p>슬라이더를 움직여 시공할 방 크기에 따른 세트 수와 비용 차이를 바로 확인해 보세요. (권장 밀도: 30~40개/㎡)</p>
+        </div>
+        <div class="slider-wrap">
+          <label for="areaSlider" style="font-size:12.5px;color:var(--slate);font-weight:600;">시공 면적</label>
+          <input id="areaSlider" type="range" min="2" max="20" step="1" value="6" />
+          <span id="areaLabel" class="area-val">6㎡ (1.8평)</span>
+        </div>
+      </div>
+
+      <div class="sim-grid">
+        <div class="sim-box">
+          <div class="sim-k">권장 별빛 포인트 수</div>
+          <div id="ptsOut" class="sim-v">약 180~240개</div>
+          <div class="sim-s">1㎡당 30~40개 배치 기준</div>
+        </div>
+        <div class="sim-box">
+          <div class="sim-k">카리티 스팀용 조합 시</div>
+          <div id="cariittiOut" class="sim-v">약 1,909,500원</div>
+          <div id="cariittiSub" class="sim-s">75가닥 × 3세트 (225개)</div>
+        </div>
+        <div class="sim-box best">
+          <div class="sim-k">시중 천장용 PMMA 키트</div>
+          <div id="marketOut" class="sim-v">약 120,000원</div>
+          <div id="marketSub" class="sim-s">16W 300가닥 × 1세트 (220V 포함)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detailed Table -->
+    <section class="table-card">
+      <div class="table-head">핵심 항목별 상세 비교</div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>비교 항목</th>
+              <th>카리티 스팀용 (CR1000070)</th>
+              <th>시중 천장용 PMMA 키트 (16W)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-k">광섬유 재질</td>
+              <td>플라스틱(PMMA) 광섬유</td>
+              <td>플라스틱(PMMA) 광섬유 (동일 재질)</td>
+            </tr>
+            <tr>
+              <td class="col-k">1세트 가닥 수</td>
+              <td>75가닥</td>
+              <td class="em">200~300가닥 (최대 4배 풍성)</td>
+            </tr>
+            <tr>
+              <td class="col-k">색상 · 연출</td>
+              <td>3000K 따뜻한 단색 (점등 고정)</td>
+              <td class="em">RGBW 풀컬러 + 반짝임(트윙클) + 음악 연동</td>
+            </tr>
+            <tr>
+              <td class="col-k">설치 편의성</td>
+              <td>광원·모듈·정전류 드라이버 별도 조합·배선</td>
+              <td class="em">올인원 풀세트 (220V 바로 연결)</td>
+            </tr>
+            <tr>
+              <td class="col-k">방수 · 내구성</td>
+              <td class="em">고습 스팀 사우나·욕실 완벽 대응</td>
+              <td>광섬유 자체는 방수 / 광원 엔진은 천장 점검구 위 건조 공간 필수</td>
+            </tr>
+            <tr>
+              <td class="col-k">예상 단가</td>
+              <td>약 73만 원 / 75가닥 (부속 포함, 배송비 별도)</td>
+              <td class="em-teal">약 5만~15만 원 / 200~300가닥 풀세트</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="summary">
+      <strong>핵심 결론:</strong>
+      일반적인 방(상온) 천장에 별빛을 시공하신다면 두 제품 모두 동일한 <strong>PMMA 플라스틱 광섬유</strong> 재질이므로,
+      가닥 수가 3~4배 많고 220V 직결·리모컨·트윙클 효과까지 포함된 <strong>시중 천장용 PMMA 은하수 키트(16W 300가닥, 약 10~15만 원대)</strong>가 압도적으로 유리합니다.
+      시공 시 광원 엔진은 추후 교체·점검이 가능하도록 <strong>천장 점검구 근처</strong>에 설치해 두시는 것을 권장합니다.
+    </footer>
+  </main>
+
+  <script>
+    const slider = document.getElementById('areaSlider');
+    const areaLabel = document.getElementById('areaLabel');
+    const ptsOut = document.getElementById('ptsOut');
+    const cariittiOut = document.getElementById('cariittiOut');
+    const cariittiSub = document.getElementById('cariittiSub');
+    const marketOut = document.getElementById('marketOut');
+    const marketSub = document.getElementById('marketSub');
+
+    function update() {
+      const m2 = Number(slider.value);
+      const py = (m2 / 3.3058).toFixed(1);
+      const minPts = m2 * 30;
+      const maxPts = m2 * 40;
+      areaLabel.textContent = `${m2}㎡ (${py}평)`;
+      ptsOut.textContent = `약 ${minPts}~${maxPts}개`;
+
+      const cSets = Math.max(1, Math.ceil(minPts / 75));
+      const cDrivers = Math.ceil(cSets / 3);
+      const cCost = cSets * (489100 + 98600) + cDrivers * (43600 + 102800);
+      cariittiOut.textContent = `약 ${cCost.toLocaleString()}원`;
+      cariittiSub.textContent = `75가닥 × ${cSets}세트 (${cSets * 75}개, 드라이버 ${cDrivers}대)`;
+
+      const mSets = Math.max(1, Math.ceil(minPts / 300));
+      const mCost = mSets * 120000;
+      marketOut.textContent = `약 ${mCost.toLocaleString()}원`;
+      marketSub.textContent = `16W 300가닥 × ${mSets}세트 (${mSets * 300}개, 리모컨·220V 포함)`;
+    }
+    slider.addEventListener('input', update);
+    update();
+  </script>
+</body>
+</html>
